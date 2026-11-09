@@ -38,7 +38,7 @@ namespace ContactBook.Services
         public List<Tag> GetAll()
         {
             var entityList = _context.Tags.ToList();
-            var modelList = new List<Tag>();
+            var modelList = new List<Models.Tag>();
 
             foreach (var entity in entityList) {
                 var model = new Tag();
@@ -59,7 +59,6 @@ namespace ContactBook.Services
                 var model = new Tag();
                 model.Id = entity.Id;
                 model.Name = entity.Name;
-                model.ContactTags = entity.ContactTags;
                 return model;
             }
 
@@ -71,7 +70,6 @@ namespace ContactBook.Services
             var entity = _context.Tags.FirstOrDefault(e => e.Id == tag.Id);
             if (entity != null) { 
                 entity.Name = tag.Name;
-                entity.ContactTags = tag.ContactTags;
 
             }
             _context.SaveChanges();

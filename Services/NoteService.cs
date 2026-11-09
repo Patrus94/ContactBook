@@ -17,6 +17,7 @@ namespace ContactBook.Services
         {
             var entity = new Entities.Note();
             entity.Text = note.Text;
+            entity.ContactId = note.ContactId;
             _context.Add(entity);
             _context.SaveChanges();
 
@@ -40,14 +41,13 @@ namespace ContactBook.Services
 
         public List<Note> GetAllByContactId(int contactId)
         {
-            var entityList = _context.Notes.Where(x => x.ContactId == contactId).ToList();
-            var modelList = new List<Note>();
+            var entityList = _context.Notes.Where(x => x.Id == contactId).ToList();
+            var modelList = new List<Models.Note>();
             foreach (var entity in entityList) { 
                 var model = new Note();
                 model.Id = entity.Id;
                 model.Text = entity.Text;
-                model.ContactId = entity.ContactId;
-                model.Contact = entity.Contact;
+                
                 modelList.Add(model);
             }
 
@@ -57,10 +57,8 @@ namespace ContactBook.Services
         public Note Update(Note note)
         {
             var entity = _context.Notes.FirstOrDefault(e => e.Id == note.Id);
-            if (entity != null) { 
+            if (entity != null) {
                 entity.Text = note.Text;
-                entity.Contact = note.Contact;
-                entity.ContactId = note.ContactId;
             }
             _context.SaveChanges();
             return note;
