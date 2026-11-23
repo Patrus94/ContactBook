@@ -28,7 +28,7 @@ namespace ContactBook.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "ContactNotes",
+                name: "Notes",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -47,7 +47,7 @@ namespace ContactBook.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "ContactTags",
+                name: "Tags",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -57,17 +57,17 @@ namespace ContactBook.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ContactTags", x => x.Id);
+                    table.PrimaryKey("PK_Tags", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_ContactTags_Contacts_ContactId",
+                        name: "FK_Tags_Contacts_ContactId",
                         column: x => x.ContactId,
                         principalTable: "Contacts",
                         principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_ContactNotes_ContactId",
-                table: "ContactNotes",
+                name: "IX_Notes_ContactId",
+                table: "Notes",
                 column: "ContactId");
 
             migrationBuilder.CreateIndex(
@@ -78,7 +78,7 @@ namespace ContactBook.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_ContactTags_ContactId",
-                table: "ContactTags",
+                table: "Tags",
                 column: "ContactId");
         }
 

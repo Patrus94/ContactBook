@@ -21,9 +21,6 @@ namespace ContactBook.Services
             _context.Add(entity);
             _context.SaveChanges();
 
-            _context.Add(entity);
-            _context.SaveChanges();
-
             return note;
         }
 

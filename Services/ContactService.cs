@@ -91,5 +91,11 @@ namespace ContactBook.Services
             _context.SaveChanges();
             return contact;
         }
+
+
+        public bool AddTag(int contactId, int tagId)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -20,6 +20,9 @@
 			<button type="submit" class="btn btn-primary">Update</button>
 		</div>
 	</form>
+	<div class="form-control mb-3">
+		<a asp-area="" asp-controller="Home" asp-action="AddNote" asp-route-id="@Model.Id" asp-for="Id" class="btn btn-primary">Add Note</a>
+	</div>
 	<form class="form-control" asp-action="ContactDelete" method="post" asp-controller="Home">
 		<div class="mb-3">
 			<label for="Id" class="form-label" asp-for="Id" hidden>Id</label>
