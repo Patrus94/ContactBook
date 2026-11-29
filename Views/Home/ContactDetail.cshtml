@@ -1,5 +1,4 @@
-﻿
-@using ContactBook.Models;
+﻿@using ContactBook.Models;
 
 @model Contact
 <div class="container">
@@ -20,9 +19,6 @@
 			<button type="submit" class="btn btn-primary">Update</button>
 		</div>
 	</form>
-	<div class="form-control mb-3">
-		<a asp-area="" asp-controller="Home" asp-action="AddNote" asp-route-id="@Model.Id" asp-for="Id" class="btn btn-primary">Add Note</a>
-	</div>
 	<form class="form-control" asp-action="ContactDelete" method="post" asp-controller="Home">
 		<div class="mb-3">
 			<label for="Id" class="form-label" asp-for="Id" hidden>Id</label>
@@ -31,6 +27,28 @@
 		<div class="mb-3">
 			<button type="submit" class="btn btn-danger">Delete</button>
 		</div>
-		
+
+	</form>
+
+	@foreach (var note in Model.Notes)
+	{
+		<form class="form-control mb-2" asp-action="UpdateNote" method="post" asp-controller="Home">
+			<input type="hidden" name="Id" value="@note.Id" />
+			<input type="hidden" name="ContactId" value="@Model.Id" />
+			<div class="mb-3">
+				<textarea class="form-control" name="Text" rows="3">@note.Text</textarea>
+			</div>
+			<button type="submit" class="btn btn-primary">Update</button>
+			<button type="submit" class="btn btn-danger" asp-action="DeleteNote" asp-controller="Home">Delete</button>
+		</form>
+	}
+
+	<form class="form-control" asp-action="AddNote" method="post" asp-controller="Home">
+		<input type="hidden" name="ContactId" value="@Model.Id" />
+		<div class="mb-3">
+			<label for="NewNote" class="form-label">Nova note</label>
+			<textarea class="form-control" id="NewNote" name="Text" rows="3"></textarea>
+		</div>
+		<button type="submit" class="btn btn-success">Pridat Note</button>
 	</form>
 </div>

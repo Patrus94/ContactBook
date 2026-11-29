@@ -12,15 +12,17 @@ namespace ContactBook.Services
         {
             _context = context;
         }
-        
+
         public Note Create(Note note)
         {
             var entity = new Entities.Note();
             entity.Text = note.Text;
             entity.ContactId = note.ContactId;
-            _context.Add(entity);
+
+            _context.Notes.Add(entity);
             _context.SaveChanges();
 
+            note.Id = entity.Id;
             return note;
         }
 
@@ -38,16 +40,18 @@ namespace ContactBook.Services
 
         public List<Note> GetAllByContactId(int contactId)
         {
-            var entityList = _context.Notes.Where(x => x.Id == contactId).ToList();
-            var modelList = new List<Models.Note>();
-            foreach (var entity in entityList) { 
+            var entityList = _context.Notes.Where(n => n.ContactId == contactId).ToList();
+            var modelList = new List<Note>();
+
+            foreach (var entity in entityList)
+            {
                 var model = new Note();
                 model.Id = entity.Id;
                 model.Text = entity.Text;
-                
+                model.ContactId = entity.ContactId;
+
                 modelList.Add(model);
             }
-
             return modelList;
         }
 

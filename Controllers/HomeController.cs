@@ -29,9 +29,7 @@ namespace ContactBook.Controllers
         public IActionResult ContactDetail(int id)
         {
             var contact = _contactService.GetById(id);
-            var notes = _noteService.GetAllByContactId(id).ToList();
-
-            contact.Notes = notes;
+            contact.Notes = _noteService.GetAllByContactId(id);
 
             return View(contact);
         }
@@ -48,21 +46,26 @@ namespace ContactBook.Controllers
             return RedirectToAction("Index");
         }
 
-        public IActionResult AddNote(int id)
-        {
-            var note = new Note {ContactId = id};
-
-            return View(note);
-        }
-
 
         [HttpPost]
-
-        public IActionResult ContactAddNote(Note note)
+        public IActionResult AddNote(Note note)
         {
             _noteService.Create(note);
+            return RedirectToAction("ContactDetail", new { id = note.ContactId });
+        }
 
-            return RedirectToAction("Index");
+        [HttpPost]
+        public IActionResult DeleteNote(int id, int contactId)
+        {
+            _noteService.Delete(id);
+            return RedirectToAction("ContactDetail", new { id = contactId });
+        }
+
+        [HttpPost]
+        public IActionResult UpdateNote(Note note)
+        {
+            _noteService.Update(note);
+            return RedirectToAction("ContactDetail", new { id = note.ContactId });
         }
 
         public IActionResult AddContact()
