@@ -1,4 +1,4 @@
-﻿using ContactBook.Interfaces;
+﻿using ContactBook.Interfaces.Services;
 using ContactBook.Models;
 
 namespace ContactBook.Services
@@ -42,6 +42,7 @@ namespace ContactBook.Services
 
             foreach (var entity in entityList) {
                 var model = new Tag();
+                model.Id = entity.Id;
                 model.Name = entity.Name;
                 model.ContactTags = entity.ContactTags;
 

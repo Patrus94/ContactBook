@@ -1,5 +1,7 @@
 using ContactBook;
-using ContactBook.Interfaces;
+using ContactBook.Interfaces.Repositories;
+using ContactBook.Interfaces.Services;
+using ContactBook.Repositories;
 using ContactBook.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<INoteService, NoteService>();
+builder.Services.AddScoped<ITagService, TagService>();
+builder.Services.AddScoped<IContactRepository, ContactRepository>();
 builder.Services.AddDbContext<AppDbContext>();
 
 var app = builder.Build();

@@ -1,4 +1,4 @@
-﻿using ContactBook.Interfaces;
+﻿using ContactBook.Interfaces.Services;
 using ContactBook.Models;
 using SQLitePCL;
 
